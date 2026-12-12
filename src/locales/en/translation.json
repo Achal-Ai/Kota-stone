@@ -267,9 +267,8 @@
     "whatsappPending": "WhatsApp number pending — use the inquiry form for the fastest response.",
     "emailTitle": "Email",
     "addressTitle": "Office / Stockyard",
-    "success": "Thank you — your inquiry has been recorded. Our team will get back to you shortly.",
-    "successNote": "Your inquiry has been saved securely. Our team will get back to you shortly.",
-    "demoNote": "Local demo mode: no Google Sheets endpoint is configured, so this inquiry was stored in your browser only.",
+    "success": "Thank you — your inquiry has been sent. Our team will get back to you shortly.",
+    "successNote": "We received your details by email and will respond with availability and a quotation.",
     "fields": {
       "name": "Full name",
       "company": "Company / firm",

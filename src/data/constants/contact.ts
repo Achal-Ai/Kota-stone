@@ -20,7 +20,7 @@ export const CONTACT: ContactConfig = {
   companyName: 'Pushp Narayan Stone Suppliers',
   legalNote:
     'Complete Natural Stone, Marble & Flooring Solutions — Wholesale & Retail Inquiries Welcome',
-  email: 'jatinKhandelwal76@gmail.com',
+  email: 'pushpnarayanstonesuppliers@gmail.com',
   phoneDisplay: '+91 99284 75806',
   whatsappNumber: '919928475806',
   whatsappDisplay: '+91 992847d5806',

@@ -2,20 +2,22 @@
 
 React + TypeScript + Vite storefront for Pushp Narayan Stone Supplier.
 
-## Contact form → Google Sheets
+## Contact form → email
 
-Contact Us submissions can be appended to a Google Sheet through a Google Apps
-Script Web App (no separate backend). Setup and deployment steps are documented
-in [`docs/GOOGLE_SHEETS_SETUP.md`](docs/GOOGLE_SHEETS_SETUP.md); the script lives
-in [`google-apps-script/Code.gs`](google-apps-script/Code.gs).
+Every Contact Us submission is emailed to **pushpnarayanstonesuppliers@gmail.com** through a
+Google Apps Script Web App — no spreadsheet, no backend, no third-party form
+service. The mail is sent by your own Gmail account.
 
-Configure the endpoint in `.env.local` (see `.env.example`):
+Setup steps: [`docs/CONTACT_EMAIL_SETUP.md`](docs/CONTACT_EMAIL_SETUP.md).
+The script lives in [`google-apps-script/Code.gs`](google-apps-script/Code.gs).
 
 ```bash
-VITE_CONTACT_SHEET_ENDPOINT="https://script.google.com/macros/s/XXXX/exec"
+VITE_CONTACT_MAIL_ENDPOINT="https://script.google.com/macros/s/XXXX/exec"
 ```
 
-Without this variable the form falls back to local-only demo mode.
+Without this variable the form shows an error instead of pretending it worked.
+
+The old Google Sheets / spreadsheet setup has been removed from the script.
 
 ---
 

@@ -5,7 +5,7 @@ import { useLanguage } from '@/app/providers/language-context'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { CONTACT, whatsappHref } from '@/data/constants/contact'
 import { useInquiriesStore, useProductsStore } from '@/data/store'
-import { isContactSheetConfigured, submitContactToSheet } from '@/services/contact/contactSheetService'
+import { submitContactByMail } from '@/services/contact/contactMailService'
 import { SectionHeader } from '@/components/ui'
 
 interface FormErrors {
@@ -91,21 +91,15 @@ export default function ContactPage() {
     const selectedProduct = products.find((p) => p.slug === formData.product)
 
     try {
-      if (isContactSheetConfigured()) {
-        await submitContactToSheet({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          phone: formData.phone.trim(),
-          company: formData.company.trim() || undefined,
-          subject: formData.subject.trim() || undefined,
-          message: formData.message.trim(),
-          product: selectedProduct ? tx(selectedProduct.name) : formData.product || undefined,
-        })
-      } else if (import.meta.env.DEV) {
-        console.warn(
-          'VITE_CONTACT_SHEET_ENDPOINT is not set — inquiry saved to the browser only. See docs/GOOGLE_SHEETS_SETUP.md.',
-        )
-      }
+      await submitContactByMail({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        company: formData.company.trim() || undefined,
+        subject: formData.subject.trim() || undefined,
+        message: formData.message.trim(),
+        product: selectedProduct ? tx(selectedProduct.name) : formData.product || undefined,
+      })
 
       // Mirror the inquiry into the local store so the admin dashboard keeps working.
       addInquiry({
@@ -250,11 +244,6 @@ export default function ContactPage() {
                 <p className="measure text-sm text-obsidian/70">
                   {t('contact.successNote')}
                 </p>
-                {!isContactSheetConfigured() && (
-                  <p className="measure text-[0.75rem] text-taupe-deep">
-                    {t('contact.demoNote')}
-                  </p>
-                )}
                 <button
                   type="button"
                   onClick={resetForm}
