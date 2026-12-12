@@ -51,10 +51,10 @@ In the spreadsheet menu: **Extensions → Apps Script**.
 
 4. Optionally change `SHEET_NAME` and `TIMEZONE` (defaults:
    `Contact Submissions`, `Asia/Kolkata`).
-5. Email notifications are pre-configured to the test inbox:
+5. Email notifications are pre-configured to the notification inbox:
 
    ```js
-   var NOTIFICATION_EMAILS = ['achal0296@gmail.com']
+   var NOTIFICATION_EMAILS = ['jatinKhandelwal76@gmail.com']
    ```
 
    Add or remove addresses here, or use `[]` to disable email notifications.
@@ -109,7 +109,8 @@ etc.) and redeploy — `VITE_` variables are baked in at build time.
 3. You should see the success panel only after the request completes.
 4. Open the Google Sheet → `Contact Submissions` tab. A new row should appear
    with timestamp, name, email, phone, subject, message, company and product.
-5. Check the test inbox `achal0296@gmail.com` (and its Spam folder) for the
+5. Check the notification inbox `jatinKhandelwal76@gmail.com` (and its Spam
+   folder) for the
    "New contact inquiry" email copy. The row is saved even if email delivery
    fails.
 
@@ -118,7 +119,8 @@ it should return `{"ok":true,"service":"sawariya-contact-sheet",...}`.
 
 To test **only** the email notification (without submitting the website form):
 in the Apps Script editor choose `sendTestEmail` from the function dropdown
-and click **Run**. Authorize if prompted, then check `achal0296@gmail.com`
+and click **Run**. Authorize if prompted, then check
+`jatinKhandelwal76@gmail.com`
 (and Spam). The editor's **Execution log** shows the remaining daily quota or
 the exact error.
 

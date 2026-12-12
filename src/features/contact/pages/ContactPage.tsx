@@ -67,7 +67,9 @@ export default function ContactPage() {
     }
 
     const email = formData.email.trim()
-    if (email && !EMAIL_PATTERN.test(email)) {
+    if (!email) {
+      errs.email = t('contact.errors.emailRequired')
+    } else if (email.length > 254 || !EMAIL_PATTERN.test(email)) {
       errs.email = t('contact.errors.email')
     }
 
@@ -309,7 +311,7 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="field">
                     <label htmlFor="email" className="field-label">
-                      {t('contact.fields.email')}
+                      {t('contact.fields.email')} <span className="text-bronze">*</span>
                     </label>
                     <input
                       id="email"
@@ -423,7 +425,6 @@ export default function ContactPage() {
                     {!isSubmitting && <ArrowUpRight size={15} />}
                   </button>
                   <span className="text-[0.6875rem] text-taupe-deep tracking-wider uppercase">
-                    Direct Rajasthan Office
                   </span>
                 </div>
               </form>

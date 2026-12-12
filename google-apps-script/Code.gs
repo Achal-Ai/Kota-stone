@@ -14,7 +14,7 @@
  * 3. Delete the placeholder Code.gs content and paste this whole file.
  * 4. Replace PASTE_SPREADSHEET_ID_HERE below with your spreadsheet ID.
  *    Optionally edit NOTIFICATION_EMAILS to receive an email copy of each
- *    submission (currently set to achal0296@gmail.com for testing).
+ *    submission (currently set to jatinKhandelwal76@gmail.com).
  * 5. Deploy → New deployment → type "Web app".
  *      - Description:      Contact form
  *      - Execute as:       Me
@@ -55,9 +55,9 @@ var MAX_FIELD_LENGTH = 5000
  * Optional: email a copy of every submission to these addresses.
  * Leave the array empty (`[]`) to disable email notifications.
  * The Google Sheet remains the source of truth; email is only a convenience.
- * Add test recipients here, e.g. ['achal0296@gmail.com'].
+ * Add or remove recipients here, e.g. ['jatinKhandelwal76@gmail.com'].
  */
-var NOTIFICATION_EMAILS = ['achal0296@gmail.com']
+var NOTIFICATION_EMAILS = ['jatinKhandelwal76@gmail.com'];
 
 /**
  * Column order for newly created sheets. Existing sheets keep their own column
@@ -83,8 +83,20 @@ function doPost(e) {
   try {
     var payload = parsePayload_(e)
     var data = validatePayload_(payload)
-    appendSubmission_(data)
+
+    // Try the Sheet backup first, but never let a Sheet failure suppress the
+    // notification email: the inquiry is still worth delivering by mail.
+    var sheetError = null
+    try {
+      appendSubmission_(data)
+    } catch (sheetErr) {
+      sheetError = sheetErr
+      console.error('Sheet append failed (continuing to email):', sheetErr)
+    }
+
     notifyByEmail_(data)
+
+    if (sheetError) throw sheetError
     return jsonResponse_({ ok: true })
   } catch (err) {
     console.error(err)
@@ -275,8 +287,8 @@ function appendSubmission_(data) {
 
 /**
  * Sends a plain-text copy of the inquiry to NOTIFICATION_EMAILS.
- * Failures are logged and swallowed: the row is already saved, so a mail quota
- * issue must never turn a successful submission into an error.
+ * Failures are logged and swallowed: a mail quota issue must never turn a
+ * successful submission into an error.
  */
 function notifyByEmail_(data) {
   if (!NOTIFICATION_EMAILS || NOTIFICATION_EMAILS.length === 0) return
