@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '@/app/providers/language-context'
 import { useCategoriesStore } from '@/data/store'
-import { CONTACT } from '@/data/constants/contact'
+import { CONTACT, telHref } from '@/data/constants/contact'
 import { cn } from '@/utils/format'
 
 /**
@@ -151,7 +151,18 @@ export function Navbar() {
                 className={cn('h-3 w-px transition-colors', solid ? 'bg-champagne' : 'bg-ivory/30')}
               />
               <span className={cn('transition-colors', solid ? 'text-taupe-deep' : 'text-ivory/90')}>
-                {t('footer.phone')}: {t('footer.phonePending')}
+                {t('footer.phone')}:{' '}
+                {CONTACT.phoneNumbers.map((phone, index) => (
+                  <span key={phone.digits}>
+                    {index > 0 && <span aria-hidden> · </span>}
+                    <a
+                      href={telHref(phone.digits)}
+                      className="transition-colors hover:text-bronze hover:underline"
+                    >
+                      {phone.display}
+                    </a>
+                  </span>
+                ))}
               </span>
             </div>
           </div>

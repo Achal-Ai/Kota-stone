@@ -14,7 +14,7 @@ import {
 import { useLanguage } from '@/app/providers/language-context'
 import { categories } from '@/data/mock/categories'
 import { services } from '@/data/mock/services'
-import { CONTACT, whatsappHref } from '@/data/constants/contact'
+import { CONTACT, telHref, whatsappHref } from '@/data/constants/contact'
 
 /**
  * World-class luxury architectural stone atelier footer.
@@ -297,12 +297,21 @@ export function Footer() {
                   <span className="text-[0.625rem] font-medium tracking-[0.2em] text-champagne/80 uppercase">
                     {t('footer.phone')}
                   </span>
-                  <a
-                    href={`tel:+91${CONTACT.whatsappNumber?.slice(-10)}`}
-                    className="text-ivory/60 font-light transition-colors hover:text-champagne"
-                  >
-                    {CONTACT.phoneDisplay ?? t('footer.phonePending')}
-                  </a>
+                  {CONTACT.phoneNumbers.length > 0 ? (
+                    CONTACT.phoneNumbers.map((phone) => (
+                      <a
+                        key={phone.digits}
+                        href={telHref(phone.digits)}
+                        className="text-ivory/60 font-light transition-colors hover:text-champagne"
+                      >
+                        {phone.display}
+                      </a>
+                    ))
+                  ) : (
+                    <span className="text-ivory/60 font-light">
+                      {CONTACT.phoneDisplay ?? t('footer.phonePending')}
+                    </span>
+                  )}
                   <a
                     href={whatsappHref({ source: 'footer' })}
                     target="_blank"

@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { Mail, Phone, MapPin, CheckCircle2, AlertCircle, ArrowUpRight, MessageCircle } from 'lucide-react'
 import { useLanguage } from '@/app/providers/language-context'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { CONTACT, whatsappHref } from '@/data/constants/contact'
+import { CONTACT, telHref, whatsappHref } from '@/data/constants/contact'
 import { useInquiriesStore, useProductsStore } from '@/data/store'
 import { submitContactByMail } from '@/services/contact/contactMailService'
 import { SectionHeader } from '@/components/ui'
@@ -189,12 +189,21 @@ export default function ContactPage() {
                 </div>
                 <div className="flex flex-col">
                   <span className="eyebrow text-[0.625rem] text-taupe">{t('footer.phone')}</span>
-                  <a
-                    href={`tel:+91${CONTACT.whatsappNumber?.slice(-10)}`}
-                    className="font-display text-lg text-obsidian mt-0.5 hover:text-bronze transition-colors"
-                  >
-                    {CONTACT.phoneDisplay || t('footer.phonePending')}
-                  </a>
+                  {CONTACT.phoneNumbers.length > 0 ? (
+                    CONTACT.phoneNumbers.map((phone) => (
+                      <a
+                        key={phone.digits}
+                        href={telHref(phone.digits)}
+                        className="font-display text-lg text-obsidian mt-0.5 hover:text-bronze transition-colors"
+                      >
+                        {phone.display}
+                      </a>
+                    ))
+                  ) : (
+                    <span className="font-display text-lg text-obsidian mt-0.5">
+                      {CONTACT.phoneDisplay || t('footer.phonePending')}
+                    </span>
+                  )}
                   <a
                     href={whatsappHref({ source: 'contact-page' })}
                     target="_blank"
