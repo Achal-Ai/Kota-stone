@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
 import { useLanguage } from '@/app/providers/LanguageProvider'
 import { Reveal } from '@/components/ui'
 import { CONTACT, whatsappHref } from '@/data/constants/contact'
@@ -58,9 +58,15 @@ export function InquiryCtaSection() {
 
             <a
               href={whatsappHref({ source: 'home-cta' })}
+              target="_blank"
+              rel="noopener noreferrer"
               className="link-underline text-[0.6875rem] font-semibold tracking-[0.16em] text-champagne uppercase lg:mt-2"
             >
-              {t('product.whatsappInquiry')} →
+              <span className="inline-flex items-center gap-2">
+                <MessageCircle aria-hidden size={15} />
+                {t('product.whatsappInquiry')}
+                <span aria-hidden>→</span>
+              </span>
             </a>
 
             <p className="text-[0.625rem] tracking-[0.18em] text-ivory/45 uppercase lg:text-right">

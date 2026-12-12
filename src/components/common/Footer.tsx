@@ -6,6 +6,7 @@ import {
   Layers,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   ShieldCheck,
   Truck,
@@ -13,7 +14,7 @@ import {
 import { useLanguage } from '@/app/providers/LanguageProvider'
 import { categories } from '@/data/mock/categories'
 import { services } from '@/data/mock/services'
-import { CONTACT } from '@/data/constants/contact'
+import { CONTACT, whatsappHref } from '@/data/constants/contact'
 
 /**
  * World-class luxury architectural stone atelier footer.
@@ -296,9 +297,21 @@ export function Footer() {
                   <span className="text-[0.625rem] font-medium tracking-[0.2em] text-champagne/80 uppercase">
                     {t('footer.phone')}
                   </span>
-                  <span className="text-ivory/60 font-light">
+                  <a
+                    href={`tel:+91${CONTACT.whatsappNumber?.slice(-10)}`}
+                    className="text-ivory/60 font-light transition-colors hover:text-champagne"
+                  >
                     {CONTACT.phoneDisplay ?? t('footer.phonePending')}
-                  </span>
+                  </a>
+                  <a
+                    href={whatsappHref({ source: 'footer' })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold text-champagne transition-colors hover:text-ivory"
+                  >
+                    <MessageCircle aria-hidden size={13} />
+                    WhatsApp
+                  </a>
                 </div>
               </li>
 

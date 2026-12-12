@@ -1,19 +1,20 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Mail, Phone, MapPin, CheckCircle2, AlertCircle, ArrowUpRight } from 'lucide-react'
+import { Mail, Phone, MapPin, CheckCircle2, AlertCircle, ArrowUpRight, MessageCircle } from 'lucide-react'
 import { useLanguage } from '@/app/providers/LanguageProvider'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { CONTACT } from '@/data/constants/contact'
+import { CONTACT, whatsappHref } from '@/data/constants/contact'
 import { useInquiriesStore, useProductsStore } from '@/data/store'
+import { isContactSheetConfigured, submitContactToSheet } from '@/services/contact/contactSheetService'
 import { SectionHeader } from '@/components/ui'
 
 interface FormErrors {
   name?: string
   email?: string
   phone?: string
-  subject?: string
-  message?: string
 }
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export default function ContactPage() {
   const { t, tx } = useLanguage()
@@ -40,6 +41,8 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<FormErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const isSubmittingRef = useRef(false)
 
   // Scroll to #inquiry if present in hash
   useEffect(() => {
@@ -59,36 +62,50 @@ export default function ContactPage() {
       errs.name = t('contact.errors.nameMin')
     }
 
-    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errs.email = t('contact.errors.email')
-    }
-
     if (!formData.phone.trim() || formData.phone.trim().length < 8) {
       errs.phone = t('contact.errors.phone')
     }
 
-    if (!formData.subject.trim()) {
-      errs.subject = t('contact.errors.subject')
-    }
-
-    if (!formData.message.trim()) {
-      errs.message = t('contact.errors.message')
-    } else if (formData.message.trim().length < 15) {
-      errs.message = t('contact.errors.messageMin')
+    const email = formData.email.trim()
+    if (email && !EMAIL_PATTERN.test(email)) {
+      errs.email = t('contact.errors.email')
     }
 
     setErrors(errs)
     return Object.keys(errs).length === 0
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    // Guard against double submits (double click / Enter key while in flight).
+    if (isSubmittingRef.current) return
+
+    setSubmitError('')
     if (!validate()) return
 
+    isSubmittingRef.current = true
     setIsSubmitting(true)
 
-    // Simulate network latency then write to persistent store
-    setTimeout(() => {
+    const selectedProduct = products.find((p) => p.slug === formData.product)
+
+    try {
+      if (isContactSheetConfigured()) {
+        await submitContactToSheet({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          company: formData.company.trim() || undefined,
+          subject: formData.subject.trim() || undefined,
+          message: formData.message.trim(),
+          product: selectedProduct ? tx(selectedProduct.name) : formData.product || undefined,
+        })
+      } else if (import.meta.env.DEV) {
+        console.warn(
+          'VITE_CONTACT_SHEET_ENDPOINT is not set — inquiry saved to the browser only. See docs/GOOGLE_SHEETS_SETUP.md.',
+        )
+      }
+
+      // Mirror the inquiry into the local store so the admin dashboard keeps working.
       addInquiry({
         name: formData.name,
         company: formData.company || undefined,
@@ -98,9 +115,14 @@ export default function ContactPage() {
         message: formData.message,
         productSlug: formData.product || undefined,
       })
-      setIsSubmitting(false)
       setIsSuccess(true)
-    }, 400)
+    } catch (err) {
+      console.error('Contact form submission failed:', err)
+      setSubmitError(t('contact.errors.submit'))
+    } finally {
+      setIsSubmitting(false)
+      isSubmittingRef.current = false
+    }
   }
 
   const resetForm = () => {
@@ -114,6 +136,7 @@ export default function ContactPage() {
       message: '',
     })
     setErrors({})
+    setSubmitError('')
     setIsSuccess(false)
   }
 
@@ -170,12 +193,21 @@ export default function ContactPage() {
                 </div>
                 <div className="flex flex-col">
                   <span className="eyebrow text-[0.625rem] text-taupe">{t('footer.phone')}</span>
-                  <span className="font-display text-lg text-obsidian mt-0.5">
+                  <a
+                    href={`tel:+91${CONTACT.whatsappNumber?.slice(-10)}`}
+                    className="font-display text-lg text-obsidian mt-0.5 hover:text-bronze transition-colors"
+                  >
                     {CONTACT.phoneDisplay || t('footer.phonePending')}
-                  </span>
-                  <span className="text-[0.75rem] text-taupe-deep">
-                    {t('contact.whatsappPending')}
-                  </span>
+                  </a>
+                  <a
+                    href={whatsappHref({ source: 'contact-page' })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold text-emerald-700 transition-colors hover:text-emerald-900"
+                  >
+                    <MessageCircle size={14} />
+                    WhatsApp available
+                  </a>
                 </div>
               </div>
 
@@ -190,7 +222,7 @@ export default function ContactPage() {
                     {CONTACT.cityRegion}
                   </span>
                   <span className="text-[0.75rem] text-taupe-deep">
-                    {t('footer.addressPending')}
+                    {CONTACT.addressLines.join(', ')}
                   </span>
                 </div>
               </div>
@@ -216,6 +248,11 @@ export default function ContactPage() {
                 <p className="measure text-sm text-obsidian/70">
                   {t('contact.successNote')}
                 </p>
+                {!isContactSheetConfigured() && (
+                  <p className="measure text-[0.75rem] text-taupe-deep">
+                    {t('contact.demoNote')}
+                  </p>
+                )}
                 <button
                   type="button"
                   onClick={resetForm}
@@ -272,7 +309,7 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="field">
                     <label htmlFor="email" className="field-label">
-                      {t('contact.fields.email')} <span className="text-bronze">*</span>
+                      {t('contact.fields.email')}
                     </label>
                     <input
                       id="email"
@@ -334,7 +371,7 @@ export default function ContactPage() {
 
                   <div className="field">
                     <label htmlFor="subject" className="field-label">
-                      {t('contact.fields.subject')} <span className="text-bronze">*</span>
+                      {t('contact.fields.subject')}
                     </label>
                     <input
                       id="subject"
@@ -343,20 +380,14 @@ export default function ContactPage() {
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder={t('contact.placeholders.subject')}
                       className="field-input"
-                      aria-invalid={!!errors.subject}
                     />
-                    {errors.subject && (
-                      <span className="text-[0.6875rem] text-red-700 flex items-center gap-1 mt-1">
-                        <AlertCircle size={12} /> {errors.subject}
-                      </span>
-                    )}
                   </div>
                 </div>
 
                 {/* Message */}
                 <div className="field">
                   <label htmlFor="message" className="field-label">
-                    {t('contact.fields.message')} <span className="text-bronze">*</span>
+                    {t('contact.fields.message')}
                   </label>
                   <textarea
                     id="message"
@@ -365,20 +396,27 @@ export default function ContactPage() {
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder={t('contact.placeholders.message')}
                     className="field-input"
-                    aria-invalid={!!errors.message}
                   />
-                  {errors.message && (
-                    <span className="text-[0.6875rem] text-red-700 flex items-center gap-1 mt-1">
-                      <AlertCircle size={12} /> {errors.message}
-                    </span>
-                  )}
                 </div>
+
+                {/* Submission error */}
+                {submitError && (
+                  <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="flex items-start gap-2 border border-red-700/30 bg-red-50/60 px-4 py-3 text-[0.8125rem] text-red-800"
+                  >
+                    <AlertCircle size={16} className="mt-0.5 shrink-0" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
 
                 {/* Submit Button */}
                 <div className="pt-2 flex items-center justify-between">
                   <button
                     type="submit"
                     disabled={isSubmitting}
+                    aria-busy={isSubmitting}
                     className="btn btn-solid btn-lg inline-flex items-center gap-2"
                   >
                     <span>{isSubmitting ? t('contact.sending') : t('contact.submit')}</span>

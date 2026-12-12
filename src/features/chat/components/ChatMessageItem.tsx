@@ -1,4 +1,4 @@
-import { MessageSquare, ArrowUpRight } from 'lucide-react'
+import { MessageCircle, ArrowUpRight } from 'lucide-react'
 import { whatsappHref } from '@/data/constants/contact'
 import { ProductRecommendationCard } from './ProductRecommendationCard'
 import { LeadCaptureCard } from './LeadCaptureCard'
@@ -79,7 +79,7 @@ export function ChatMessageItem({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 border border-emerald-700/50 bg-emerald-800/10 px-3 py-1.5 text-[0.6875rem] font-semibold tracking-[0.12em] uppercase text-emerald-900 transition-colors hover:bg-emerald-800 hover:text-white"
           >
-            <MessageSquare size={13} />
+            <MessageCircle size={13} />
             <span>Chat on WhatsApp Directly</span>
             <ArrowUpRight size={12} />
           </a>

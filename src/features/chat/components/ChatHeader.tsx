@@ -1,5 +1,6 @@
-import { RotateCcw, X, Sparkles } from 'lucide-react'
+import { RotateCcw, X, Sparkles, MessageCircle } from 'lucide-react'
 import { useLanguage } from '@/app/providers/LanguageProvider'
+import { whatsappHref } from '@/data/constants/contact'
 
 interface ChatHeaderProps {
   onClose: () => void
@@ -33,6 +34,17 @@ export function ChatHeader({ onClose, onClear }: ChatHeaderProps) {
       </div>
 
       <div className="flex items-center gap-2">
+        <a
+          href={whatsappHref({ source: 'ai-chat-header' })}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Chat on WhatsApp"
+          aria-label="Chat on WhatsApp"
+          className="grid h-7 w-7 place-items-center border border-emerald-400/50 bg-emerald-700/20 text-emerald-300 transition-colors hover:border-emerald-300 hover:bg-emerald-600 hover:text-white"
+        >
+          <MessageCircle size={14} />
+        </a>
+
         {/* Bilingual quick switcher */}
         <button
           type="button"

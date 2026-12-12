@@ -1,4 +1,4 @@
-import { Sparkles, MessageSquare } from 'lucide-react'
+import { Sparkles, MessageCircle } from 'lucide-react'
 
 interface FloatingChatTriggerProps {
   isOpen: boolean
@@ -42,7 +42,7 @@ export function FloatingChatTrigger({
         </span>
       </div>
 
-      <MessageSquare
+      <MessageCircle
         size={14}
         className="hidden text-champagne/80 sm:block transition-transform group-hover:translate-x-0.5"
       />

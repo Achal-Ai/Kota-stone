@@ -1,11 +1,6 @@
 /**
  * Single source of truth for business contact details.
  *
- * The supplied business profile lists the phone number and street address as
- * placeholders ("+91-XXXXXXXXXX", "[Add City / Industrial Area, Rajasthan]").
- * We never invent them — `isVerified` flags which values are confirmed so the
- * UI can render honest "available on request" states instead.
- *
  * TODO(backend): replace with `GET /api/settings/contact` once Laravel lands.
  */
 
@@ -22,24 +17,27 @@ export interface ContactConfig {
 }
 
 export const CONTACT: ContactConfig = {
-  companyName: 'Pushp Narayan Stone Supplier',
+  companyName: 'Pushp Narayan Stone Suppliers',
   legalNote:
     'Complete Natural Stone, Marble & Flooring Solutions — Wholesale & Retail Inquiries Welcome',
-  email: 'pushpnarayan@gmail.com',
-  phoneDisplay: null,
-  whatsappNumber: null,
-  whatsappDisplay: null,
-  addressLines: [],
-  cityRegion: 'Rajasthan, India',
-  isVerified: false,
+  email: 'jatinKhandelwal76@gmail.com',
+  phoneDisplay: '+91 99284 75806',
+  whatsappNumber: '919928475806',
+  whatsappDisplay: '+91 992847d5806',
+  addressLines: [
+    'Industrial Area, Nimana Road',
+    'Teh. Ramganjmandi',
+    'Kota, Rajasthan - 326519',
+  ],
+  cityRegion: 'Kota, Rajasthan, India',
+  isVerified: true,
 }
 
 /**
  * WhatsApp CTA behaviour.
  *
- * No WhatsApp number has been provided yet, so CTAs route to the inquiry form
- * (pre-filled with the product) rather than a dead wa.me link. Flipping this
- * to a real number in CONTACT above automatically enables native WhatsApp.
+ * When WhatsApp is configured, CTAs open a native wa.me link. Otherwise,
+ * they fall back to the inquiry form with the product pre-filled.
  */
 export function whatsappHref(prefill?: {
   product?: string
