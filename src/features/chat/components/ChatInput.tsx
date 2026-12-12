@@ -43,7 +43,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
         type="submit"
         disabled={disabled || !value.trim()}
         aria-label="Send message"
-        className="grid h-8 w-8 place-items-center border border-bronze bg-bronze text-ivory transition-all duration-200 hover:bg-bronze-dark disabled:opacity-40 disabled:hover:bg-bronze shrink-0"
+        className="grid h-10 w-10 place-items-center border border-bronze bg-bronze text-ivory transition-all duration-200 hover:bg-bronze-dark disabled:opacity-40 disabled:hover:bg-bronze shrink-0 sm:h-8 sm:w-8"
       >
         <Send size={13} />
       </button>

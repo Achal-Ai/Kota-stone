@@ -329,11 +329,13 @@
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
+    max-width: 100%;
     padding: 1rem 1.9rem;
     font-family: var(--font-sans);
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.14em;
+    text-align: center;
     text-transform: uppercase;
     line-height: 1;
     border: 1px solid transparent;
@@ -552,3 +554,21 @@
 @utility no-tap-highlight {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ==========================================================================
+   Small-screen safeguards
+   ========================================================================== */
+
+/*
+ * iOS Safari zooms the page whenever a focused form control is smaller than
+ * 16px. Keep touch forms (contact, products, admin, chat) at a stable size on
+ * phones without changing the desktop appearance.
+ */
+@media (max-width: 639px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
+

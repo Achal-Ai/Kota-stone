@@ -337,7 +337,7 @@ function MegaMenu({ solid }: { solid: boolean }) {
 
   return (
     <div
-      className="absolute top-full left-1/2 z-50 w-[46rem] -translate-x-1/2 pt-4"
+      className="absolute top-full left-1/2 z-50 w-[46rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-4"
       role="region"
       aria-label={t('nav.products')}
     >
@@ -477,7 +477,7 @@ const MobileDrawer = forwardRef<
         aria-modal="true"
         aria-label={t('nav.menu')}
         className={cn(
-          'absolute inset-y-0 right-0 flex w-full max-w-[24rem] flex-col overflow-y-auto bg-ivory pt-24 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          'absolute inset-y-0 right-0 flex w-full max-w-[24rem] flex-col overflow-y-auto overscroll-contain bg-ivory pt-24 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
           open ? 'translate-x-0' : 'translate-x-full',
         )}
       >

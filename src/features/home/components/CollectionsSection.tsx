@@ -52,6 +52,7 @@ export function CollectionsSection() {
                 key={category.slug}
                 delay={index * 80}
                 className={cn(
+                  'min-w-0',
                   isFeature && 'md:col-span-2 lg:col-span-2 lg:row-span-2',
                 )}
               >

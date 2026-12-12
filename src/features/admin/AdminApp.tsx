@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -19,6 +19,7 @@ import {
   Eye,
   Clock,
   AlertTriangle,
+  Menu,
 } from 'lucide-react'
 import {
   useProductsStore,
@@ -50,6 +51,21 @@ export default function AdminApp() {
   const [password, setPassword] = useState('demo1234')
   const [authError, setAuthError] = useState('')
   const [activeTab, setActiveTab] = useState<AdminTab>('dashboard')
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+
+  useEffect(() => {
+    if (!mobileNavOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [mobileNavOpen])
+
+  const selectTab = (tab: AdminTab) => {
+    setActiveTab(tab)
+    setMobileNavOpen(false)
+  }
 
   const handleLogin = (e?: React.FormEvent) => {
     if (e) e.preventDefault()
@@ -145,16 +161,41 @@ export default function AdminApp() {
 
   return (
     <div className="min-h-screen bg-ivory flex">
+      {/* Mobile sidebar overlay */}
+      <button
+        type="button"
+        aria-label="Close admin menu"
+        tabIndex={mobileNavOpen ? 0 : -1}
+        onClick={() => setMobileNavOpen(false)}
+        className={cn(
+          'fixed inset-0 z-40 bg-obsidian/60 transition-opacity duration-300 lg:hidden',
+          mobileNavOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
+        )}
+      />
+
       {/* Sidebar */}
-      <aside className="w-64 bg-obsidian text-ivory border-r border-champagne/20 flex flex-col shrink-0">
+      <aside
+        className={cn(
+          'fixed inset-y-0 left-0 z-50 w-64 bg-obsidian text-ivory border-r border-champagne/20 flex flex-col shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:static lg:z-auto lg:translate-x-0',
+          mobileNavOpen ? 'translate-x-0' : '-translate-x-full',
+        )}
+      >
         <div className="p-6 border-b border-champagne/20 flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center border border-champagne/40 text-champagne bg-obsidian/60 text-sm font-semibold">
             PN
           </span>
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <span className="font-display text-lg leading-tight text-ivory">Pushp Narayan</span>
             <span className="eyebrow text-[0.5625rem] text-champagne/70">Admin Panel</span>
           </div>
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(false)}
+            aria-label="Close admin menu"
+            className="ml-auto grid h-9 w-9 place-items-center text-ivory/60 transition-colors hover:text-ivory lg:hidden"
+          >
+            <X size={18} />
+          </button>
         </div>
 
         {/* Navigation Tabs */}
@@ -163,43 +204,43 @@ export default function AdminApp() {
             icon={<LayoutDashboard size={18} />}
             label="Dashboard"
             active={activeTab === 'dashboard'}
-            onClick={() => setActiveTab('dashboard')}
+            onClick={() => selectTab('dashboard')}
           />
           <SidebarTab
             icon={<Boxes size={18} />}
             label="Products"
             active={activeTab === 'products'}
-            onClick={() => setActiveTab('products')}
+            onClick={() => selectTab('products')}
           />
           <SidebarTab
             icon={<Tags size={18} />}
             label="Categories"
             active={activeTab === 'categories'}
-            onClick={() => setActiveTab('categories')}
+            onClick={() => selectTab('categories')}
           />
           <SidebarTab
             icon={<Layers size={18} />}
             label="Finishes & Sizes"
             active={activeTab === 'finishes'}
-            onClick={() => setActiveTab('finishes')}
+            onClick={() => selectTab('finishes')}
           />
           <SidebarTab
             icon={<Inbox size={18} />}
             label="Inquiries"
             active={activeTab === 'inquiries'}
-            onClick={() => setActiveTab('inquiries')}
+            onClick={() => selectTab('inquiries')}
           />
           <SidebarTab
             icon={<ImageIcon size={18} />}
             label="Gallery"
             active={activeTab === 'gallery'}
-            onClick={() => setActiveTab('gallery')}
+            onClick={() => selectTab('gallery')}
           />
           <SidebarTab
             icon={<Flag size={18} />}
             label="Website Banners"
             active={activeTab === 'banners'}
-            onClick={() => setActiveTab('banners')}
+            onClick={() => selectTab('banners')}
           />
         </nav>
 
@@ -245,12 +286,23 @@ export default function AdminApp() {
       {/* Main Panel Content */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         {/* Top Bar */}
-        <header className="h-16 border-b border-champagne bg-ivory-deep/40 px-8 flex items-center justify-between shrink-0">
-          <h2 className="font-display text-xl text-obsidian capitalize">
-            {activeTab} Management
-          </h2>
+        <header className="h-16 border-b border-champagne bg-ivory-deep/40 px-4 sm:px-8 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              aria-label="Open admin menu"
+              aria-expanded={mobileNavOpen}
+              className="grid h-10 w-10 shrink-0 place-items-center border border-champagne bg-ivory text-obsidian transition-colors hover:border-bronze hover:text-bronze lg:hidden"
+            >
+              <Menu size={18} />
+            </button>
+            <h2 className="truncate font-display text-lg text-obsidian capitalize sm:text-xl">
+              {activeTab} Management
+            </h2>
+          </div>
           <div className="flex items-center gap-4 text-xs text-taupe-deep">
-            <span className="inline-flex items-center gap-1.5 border border-champagne px-3 py-1 bg-ivory">
+            <span className="hidden items-center gap-1.5 border border-champagne px-3 py-1 bg-ivory sm:inline-flex">
               <span className="h-2 w-2 rounded-full bg-emerald-600" />
               <span>Admin Demo Active</span>
             </span>
@@ -258,8 +310,8 @@ export default function AdminApp() {
         </header>
 
         {/* Content Views */}
-        <div className="p-8">
-          {activeTab === 'dashboard' && <DashboardView onNavigate={setActiveTab} />}
+        <div className="p-4 sm:p-6 lg:p-8">
+          {activeTab === 'dashboard' && <DashboardView onNavigate={selectTab} />}
           {activeTab === 'products' && <ProductsCRUDView />}
           {activeTab === 'categories' && <CategoriesCRUDView />}
           {activeTab === 'finishes' && <FinishesView />}
@@ -373,7 +425,7 @@ function DashboardView({ onNavigate }: { onNavigate: (tab: AdminTab) => void }) 
 
       {/* Recent Inquiries Quick Table */}
       <div className="border border-champagne bg-ivory shadow-xs">
-        <div className="p-6 border-b border-champagne flex items-center justify-between">
+        <div className="p-4 sm:p-6 border-b border-champagne flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="font-display text-xl text-obsidian">Recent Customer Inquiries</h3>
             <p className="text-xs text-taupe-deep mt-0.5">Live leads generated from website quotation requests</p>
@@ -381,14 +433,14 @@ function DashboardView({ onNavigate }: { onNavigate: (tab: AdminTab) => void }) 
           <button
             type="button"
             onClick={() => onNavigate('inquiries')}
-            className="btn btn-outline btn-sm text-[0.6875rem]"
+            className="btn btn-outline btn-sm text-[0.6875rem] self-start"
           >
             View All Inquiries
           </button>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[44rem] text-left text-xs">
             <thead className="bg-ivory-deep/60 border-b border-champagne eyebrow text-[0.625rem] text-taupe-deep">
               <tr>
                 <th className="py-3 px-6">Customer / Company</th>
@@ -547,7 +599,7 @@ function ProductsCRUDView() {
 
       {/* Table */}
       <div className="border border-champagne bg-ivory shadow-xs overflow-x-auto">
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[44rem] text-left text-xs">
           <thead className="bg-ivory-deep/60 border-b border-champagne eyebrow text-[0.625rem] text-taupe-deep">
             <tr>
               <th className="py-3 px-6">Thumbnail & Name</th>
@@ -639,7 +691,7 @@ function ProductsCRUDView() {
             </div>
 
             <form onSubmit={handleSaveProduct} className="flex flex-col gap-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="field">
                   <label className="field-label">Name (English) *</label>
                   <input
@@ -671,7 +723,7 @@ function ProductsCRUDView() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="field">
                   <label className="field-label">Category *</label>
                   <select
@@ -703,7 +755,7 @@ function ProductsCRUDView() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="field">
                   <label className="field-label">Thickness Specification *</label>
                   <input
@@ -853,14 +905,14 @@ function CategoriesCRUDView() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between border-b border-champagne pb-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-champagne pb-6">
         <div>
           <p className="text-xs text-taupe-deep">Manage primary stone categories and application domains</p>
         </div>
         <button
           type="button"
           onClick={openCreateModal}
-          className="btn btn-solid btn-sm inline-flex items-center gap-1.5"
+          className="btn btn-solid btn-sm inline-flex items-center gap-1.5 self-start"
         >
           <Plus size={14} />
           <span>Add Category</span>
@@ -914,7 +966,7 @@ function CategoriesCRUDView() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-xs p-4"
         >
-          <div className="bg-ivory border border-champagne max-w-lg w-full p-6 shadow-lifted">
+          <div className="bg-ivory border border-champagne max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 shadow-lifted">
             <h3 className="font-display text-xl text-obsidian mb-4">
               {modalMode === 'create' ? 'Add New Category' : 'Edit Category'}
             </h3>
@@ -1028,7 +1080,7 @@ function FinishesView() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-xs p-4"
         >
-          <div className="bg-ivory border border-champagne max-w-md w-full p-6 shadow-lifted">
+          <div className="bg-ivory border border-champagne max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 shadow-lifted">
             <h3 className="font-display text-xl text-obsidian mb-4">Edit Finish Specification</h3>
             <div className="flex flex-col gap-4">
               <div className="field">
@@ -1141,7 +1193,7 @@ function InquiriesView() {
 
       {/* Table */}
       <div className="border border-champagne bg-ivory shadow-xs overflow-x-auto">
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[48rem] text-left text-xs">
           <thead className="bg-ivory-deep/60 border-b border-champagne eyebrow text-[0.625rem] text-taupe-deep">
             <tr>
               <th className="py-3 px-6">Customer</th>
@@ -1227,7 +1279,7 @@ function InquiriesView() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-xs p-4"
         >
-          <div className="bg-ivory border border-champagne max-w-lg w-full p-8 shadow-lifted">
+          <div className="bg-ivory border border-champagne max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 sm:p-8 shadow-lifted">
             <div className="flex items-center justify-between pb-4 border-b border-champagne mb-4">
               <div>
                 <span className="eyebrow text-bronze">Inquiry ID: {selectedInquiry.id}</span>
@@ -1243,7 +1295,7 @@ function InquiriesView() {
             </div>
 
             <div className="flex flex-col gap-4 text-xs">
-              <div className="grid grid-cols-2 gap-4 bg-ivory-deep/40 p-3 border border-champagne/40">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-ivory-deep/40 p-3 border border-champagne/40">
                 <div>
                   <span className="eyebrow text-taupe-deep block">Company</span>
                   <span className="text-obsidian font-medium">{selectedInquiry.company || 'Private'}</span>
@@ -1329,12 +1381,12 @@ function GalleryCRUDView() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between border-b border-champagne pb-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-champagne pb-6">
         <p className="text-xs text-taupe-deep">Manage photo gallery items across stockyards and installations</p>
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="btn btn-solid btn-sm inline-flex items-center gap-1.5"
+          className="btn btn-solid btn-sm inline-flex items-center gap-1.5 self-start"
         >
           <Plus size={14} />
           <span>Add Photo</span>
@@ -1374,7 +1426,7 @@ function GalleryCRUDView() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-xs p-4"
         >
-          <div className="bg-ivory border border-champagne max-w-md w-full p-6 shadow-lifted">
+          <div className="bg-ivory border border-champagne max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 shadow-lifted">
             <h3 className="font-display text-xl text-obsidian mb-4">Add Gallery Item</h3>
             <form onSubmit={handleAdd} className="flex flex-col gap-4">
               <div className="field">
@@ -1455,7 +1507,7 @@ function BannersCRUDView() {
 
       <div className="flex flex-col gap-4">
         {banners.map((ban: Banner) => (
-          <div key={ban.id} className="border border-champagne bg-ivory p-6 shadow-xs flex items-center justify-between">
+          <div key={ban.id} className="border border-champagne bg-ivory p-6 shadow-xs flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-1 max-w-xl">
               <span className="eyebrow text-[0.625rem] text-bronze">Banner #{ban.id}</span>
               <h4 className="font-display text-lg text-obsidian">{ban.title.en}</h4>

@@ -238,7 +238,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: Inquiry Form */}
-          <div id="inquiry" className="lg:col-span-7 border border-champagne bg-ivory-deep/30 p-8 sm:p-10 shadow-xs scroll-mt-36">
+          <div id="inquiry" className="lg:col-span-7 border border-champagne bg-ivory-deep/30 p-6 sm:p-10 shadow-xs scroll-mt-36">
             {isSuccess ? (
               <div className="py-12 flex flex-col items-center text-center gap-4">
                 <div className="h-16 w-16 grid place-items-center bg-bronze/10 text-bronze rounded-full border border-bronze/30">
@@ -412,12 +412,12 @@ export default function ContactPage() {
                 )}
 
                 {/* Submit Button */}
-                <div className="pt-2 flex items-center justify-between">
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                   <button
                     type="submit"
                     disabled={isSubmitting}
                     aria-busy={isSubmitting}
-                    className="btn btn-solid btn-lg inline-flex items-center gap-2"
+                    className="btn btn-solid btn-lg inline-flex items-center justify-center gap-2 max-sm:w-full"
                   >
                     <span>{isSubmitting ? t('contact.sending') : t('contact.submit')}</span>
                     {!isSubmitting && <ArrowUpRight size={15} />}

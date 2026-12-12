@@ -182,7 +182,7 @@ export function Footer() {
               </span>
             </div>
 
-            <div className="mt-7 flex items-center gap-4 text-[0.6875rem] tracking-[0.14em] text-ivory/50 uppercase">
+            <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.6875rem] tracking-[0.14em] text-ivory/50 uppercase">
               <span className="inline-flex items-center gap-1.5 text-champagne/90">
                 <MapPin size={13} className="text-bronze-light" />
                 <span>Rajasthan, India</span>

@@ -66,7 +66,7 @@ export default function GalleryPage() {
             type="button"
             onClick={() => setActiveCollection('all')}
             className={cn(
-              'px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase transition-all duration-300 border',
+              'px-4 py-2.5 sm:py-2 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase transition-all duration-300 border',
               activeCollection === 'all'
                 ? 'border-bronze bg-bronze text-ivory shadow-xs'
                 : 'border-champagne bg-ivory-deep/60 text-obsidian hover:border-bronze hover:text-bronze',
@@ -82,7 +82,7 @@ export default function GalleryPage() {
                 type="button"
                 onClick={() => setActiveCollection(col.id)}
                 className={cn(
-                  'px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase transition-all duration-300 border',
+                  'px-4 py-2.5 sm:py-2 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase transition-all duration-300 border',
                   activeCollection === col.id
                     ? 'border-bronze bg-bronze text-ivory shadow-xs'
                     : 'border-champagne bg-ivory-deep/60 text-obsidian hover:border-bronze hover:text-bronze',
@@ -104,8 +104,17 @@ export default function GalleryPage() {
               return (
                 <div
                   key={item.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${t('gallery.open')}: ${tx(item.title)}`}
                   onClick={() => setLightboxIndex(idx)}
-                  className="group relative cursor-pointer border border-champagne bg-ivory-deep/40 p-2.5 transition-all duration-300 hover:border-bronze shadow-xs hover:-translate-y-1"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setLightboxIndex(idx)
+                    }
+                  }}
+                  className="group relative cursor-pointer border border-champagne bg-ivory-deep/40 p-2.5 transition-all duration-300 hover:border-bronze shadow-xs hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-bronze focus-visible:outline-offset-2"
                 >
                   <div className="relative overflow-hidden">
                     <ImageFrame
@@ -174,7 +183,7 @@ export default function GalleryPage() {
         >
           {/* Modal Content */}
           <div
-            className="relative max-w-4xl w-full bg-ivory border border-champagne shadow-lifted overflow-hidden"
+            className="relative max-w-4xl w-full max-h-[calc(100dvh-2rem)] overflow-y-auto bg-ivory border border-champagne shadow-lifted"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -195,7 +204,7 @@ export default function GalleryPage() {
                   prev !== null && prev > 0 ? prev - 1 : filteredItems.length - 1,
                 )
               }
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 grid place-items-center bg-obsidian/70 text-ivory hover:bg-bronze transition-colors backdrop-blur-xs"
+              className="absolute left-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 grid place-items-center bg-obsidian/70 text-ivory hover:bg-bronze transition-colors backdrop-blur-xs sm:left-4"
               aria-label={t('common.previous')}
             >
               <ChevronLeft size={20} />
@@ -207,7 +216,7 @@ export default function GalleryPage() {
                   prev !== null && prev < filteredItems.length - 1 ? prev + 1 : 0,
                 )
               }
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 grid place-items-center bg-obsidian/70 text-ivory hover:bg-bronze transition-colors backdrop-blur-xs"
+              className="absolute right-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 grid place-items-center bg-obsidian/70 text-ivory hover:bg-bronze transition-colors backdrop-blur-xs sm:right-4"
               aria-label={t('common.next')}
             >
               <ChevronRight size={20} />

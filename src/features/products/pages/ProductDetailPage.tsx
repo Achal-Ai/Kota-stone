@@ -58,7 +58,7 @@ export default function ProductDetailPage() {
     <div className="bg-ivory pt-32 sm:pt-36 lg:pt-40 pb-24">
       {/* Breadcrumb Navigation */}
       <div className="container-page pb-8 border-b border-champagne/60">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[0.6875rem] uppercase tracking-wider text-taupe-deep">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] uppercase tracking-wider text-taupe-deep">
           <Link to="/" className="hover:text-bronze transition-colors">
             {t('nav.home')}
           </Link>
@@ -188,7 +188,7 @@ export default function ProductDetailPage() {
                         type="button"
                         onClick={() => setSelectedFinish(fId)}
                         className={cn(
-                          'px-4 py-2 border text-[0.75rem] font-medium tracking-wide uppercase transition-all duration-200',
+                          'px-4 py-2.5 sm:py-2 border text-[0.75rem] font-medium tracking-wide uppercase transition-all duration-200',
                           isSelected
                             ? 'border-bronze bg-bronze text-ivory shadow-xs'
                             : 'border-champagne bg-ivory-deep/60 text-obsidian hover:border-bronze hover:text-bronze',

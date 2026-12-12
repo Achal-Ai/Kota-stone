@@ -104,7 +104,7 @@ export default function ProductsPage() {
             type="button"
             onClick={() => updateParam('category', 'all')}
             className={cn(
-              'px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase transition-all duration-300 border',
+              'px-4 py-2.5 sm:py-2 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase transition-all duration-300 border',
               currentCategory === 'all'
                 ? 'border-bronze bg-bronze text-ivory shadow-xs'
                 : 'border-champagne bg-ivory-deep/60 text-obsidian hover:border-bronze hover:text-bronze',
@@ -118,7 +118,7 @@ export default function ProductsPage() {
               type="button"
               onClick={() => updateParam('category', cat.slug)}
               className={cn(
-                'px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase transition-all duration-300 border',
+                'px-4 py-2.5 sm:py-2 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase transition-all duration-300 border',
                 currentCategory === cat.slug
                   ? 'border-bronze bg-bronze text-ivory shadow-xs'
                   : 'border-champagne bg-ivory-deep/60 text-obsidian hover:border-bronze hover:text-bronze',
@@ -161,16 +161,16 @@ export default function ProductsPage() {
           {/* Right Controls: Finish Filter, Sort Dropdown & Results Counter */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[0.75rem]">
             {/* Finish Filter */}
-            <div className="flex items-center gap-2 border border-champagne bg-ivory-deep/60 px-3 py-1.5">
-              <SlidersHorizontal size={14} className="text-bronze" />
-              <label htmlFor="finish-select" className="eyebrow text-taupe-deep text-[0.625rem]">
+            <div className="flex max-w-full min-w-0 items-center gap-2 border border-champagne bg-ivory-deep/60 px-3 py-1.5">
+              <SlidersHorizontal size={14} className="text-bronze shrink-0" />
+              <label htmlFor="finish-select" className="eyebrow text-taupe-deep text-[0.625rem] whitespace-nowrap">
                 {t('products.finish')}:
               </label>
               <select
                 id="finish-select"
                 value={currentFinish}
                 onChange={(e) => updateParam('finish', e.target.value)}
-                className="bg-transparent text-obsidian text-[0.75rem] font-medium focus:outline-none cursor-pointer"
+                className="min-w-0 max-w-full bg-transparent text-obsidian text-[0.75rem] font-medium focus:outline-none cursor-pointer"
               >
                 <option value="all">{t('products.allFinishes')}</option>
                 {finishes.map((f) => (
@@ -182,16 +182,16 @@ export default function ProductsPage() {
             </div>
 
             {/* Sort Dropdown */}
-            <div className="flex items-center gap-2 border border-champagne bg-ivory-deep/60 px-3 py-1.5">
-              <ArrowUpDown size={14} className="text-bronze" />
-              <label htmlFor="sort-select" className="eyebrow text-taupe-deep text-[0.625rem]">
+            <div className="flex max-w-full min-w-0 items-center gap-2 border border-champagne bg-ivory-deep/60 px-3 py-1.5">
+              <ArrowUpDown size={14} className="text-bronze shrink-0" />
+              <label htmlFor="sort-select" className="eyebrow text-taupe-deep text-[0.625rem] whitespace-nowrap">
                 {t('products.sortLabel')}:
               </label>
               <select
                 id="sort-select"
                 value={currentSort}
                 onChange={(e) => updateParam('sort', e.target.value)}
-                className="bg-transparent text-obsidian text-[0.75rem] font-medium focus:outline-none cursor-pointer"
+                className="min-w-0 max-w-full bg-transparent text-obsidian text-[0.75rem] font-medium focus:outline-none cursor-pointer"
               >
                 <option value="featured">{t('products.sortFeatured')}</option>
                 <option value="az">{t('products.sortAZ')}</option>

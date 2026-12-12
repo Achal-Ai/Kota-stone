@@ -40,7 +40,7 @@ export function ChatHeader({ onClose, onClear }: ChatHeaderProps) {
           rel="noopener noreferrer"
           title="Chat on WhatsApp"
           aria-label="Chat on WhatsApp"
-          className="grid h-7 w-7 place-items-center border border-emerald-400/50 bg-emerald-700/20 text-emerald-300 transition-colors hover:border-emerald-300 hover:bg-emerald-600 hover:text-white"
+          className="grid h-9 w-9 place-items-center border border-emerald-400/50 bg-emerald-700/20 text-emerald-300 transition-colors hover:border-emerald-300 hover:bg-emerald-600 hover:text-white sm:h-7 sm:w-7"
         >
           <MessageCircle size={14} />
         </a>

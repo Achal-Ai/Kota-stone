@@ -17,7 +17,7 @@ export function FloatingChatTrigger({
       onClick={onToggle}
       aria-label={isOpen ? 'Close AI Sales Assistant' : 'Open AI Sales Assistant'}
       aria-expanded={isOpen}
-      className="group fixed bottom-6 right-6 z-40 flex items-center gap-2.5 border border-champagne/60 bg-gradient-to-r from-obsidian-800 to-obsidian p-1.5 sm:px-3.5 sm:py-2.5 shadow-[0_10px_30px_-5px_rgba(36,35,33,0.4)] backdrop-blur-md transition-all duration-300 hover:border-bronze-light hover:shadow-[0_15px_35px_-5px_rgba(154,107,67,0.4)] hover:-translate-y-0.5 active:translate-y-0"
+      className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2.5 border border-champagne/60 bg-gradient-to-r from-obsidian-800 to-obsidian p-1.5 sm:bottom-6 sm:right-6 sm:px-3.5 sm:py-2.5 shadow-[0_10px_30px_-5px_rgba(36,35,33,0.4)] backdrop-blur-md transition-all duration-300 hover:border-bronze-light hover:shadow-[0_15px_35px_-5px_rgba(154,107,67,0.4)] hover:-translate-y-0.5 active:translate-y-0"
     >
       {/* Icon cluster */}
       <div className="relative grid h-10 w-10 shrink-0 place-items-center border border-champagne/40 bg-obsidian-700 sm:h-8 sm:w-8">
