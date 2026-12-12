@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import type { ProductRecommendation } from '@/services/ai/types'
 
 interface ProductRecommendationCardProps {

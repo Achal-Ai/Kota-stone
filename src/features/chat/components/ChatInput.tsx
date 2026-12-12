@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Send } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 
 interface ChatInputProps {
   onSend: (text: string) => void

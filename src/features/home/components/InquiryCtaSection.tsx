@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { Reveal } from '@/components/ui'
 import { CONTACT, whatsappHref } from '@/data/constants/contact'
 

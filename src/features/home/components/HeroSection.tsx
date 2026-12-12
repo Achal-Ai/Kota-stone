@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { useReveal } from '@/hooks/useReveal'
 import { cn } from '@/utils/format'
 

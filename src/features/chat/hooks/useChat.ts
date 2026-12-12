@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { useInquiriesStore } from '@/data/store'
 import { aiService } from '@/services/ai/aiService'
 import type { ChatMessage, LeadSubmission } from '@/services/ai/types'

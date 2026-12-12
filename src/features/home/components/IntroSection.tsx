@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { ImageFrame } from '@/components/common/ImageFrame'
 import { Button, Reveal, SectionHeader } from '@/components/ui'
 import { ArrowUpRight } from 'lucide-react'

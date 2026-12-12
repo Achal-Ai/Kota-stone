@@ -1,5 +1,5 @@
 import { RotateCcw, X, Sparkles, MessageCircle } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { whatsappHref } from '@/data/constants/contact'
 
 interface ChatHeaderProps {

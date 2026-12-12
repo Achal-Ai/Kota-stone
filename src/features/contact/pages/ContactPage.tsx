@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Mail, Phone, MapPin, CheckCircle2, AlertCircle, ArrowUpRight, MessageCircle } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { CONTACT, whatsappHref } from '@/data/constants/contact'
 import { useInquiriesStore, useProductsStore } from '@/data/store'

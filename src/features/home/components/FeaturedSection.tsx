@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { ProductCard } from '@/components/common/ProductCard'
 import { Button, Reveal, SectionHeader } from '@/components/ui'
 import { useProductsStore } from '@/data/store'

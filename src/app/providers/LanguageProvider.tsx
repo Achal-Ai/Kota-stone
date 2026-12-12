@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -10,6 +8,7 @@ import {
 import en from '@/locales/en/translation.json'
 import hi from '@/locales/hi/translation.json'
 import type { Bilingual, Locale } from '@/types'
+import { LanguageContext, type LanguageContextValue } from './language-context'
 
 /**
  * Centralised translation management.
@@ -27,20 +26,6 @@ import type { Bilingual, Locale } from '@/types'
  */
 
 const dictionaries: Record<Locale, Record<string, unknown>> = { en, hi }
-
-interface LanguageContextValue {
-  locale: Locale
-  setLocale: (locale: Locale) => void
-  toggleLocale: () => void
-  t: (key: string, vars?: Record<string, string | number>) => string
-  /** Resolves a locale key that holds an array of strings. */
-  tList: (key: string) => string[]
-  tx: (value: Bilingual | undefined | null, fallback?: string) => string
-  /** Bilingual objects whose `hi` is still missing — used for parity audits. */
-  isTranslated: (value: Bilingual | undefined | null) => boolean
-}
-
-const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 const STORAGE_KEY = 'pns.locale'
 
@@ -149,12 +134,4 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   )
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
-}
-
-export function useLanguage(): LanguageContextValue {
-  const context = useContext(LanguageContext)
-  if (!context) {
-    throw new Error('useLanguage must be used within a <LanguageProvider>')
-  }
-  return context
 }

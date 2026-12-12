@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Send, CheckCircle2 } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import type { LeadSubmission } from '@/services/ai/types'
 
 interface LeadCaptureCardProps {

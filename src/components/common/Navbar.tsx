@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { useCategoriesStore } from '@/data/store'
 import { CONTACT } from '@/data/constants/contact'
 import { cn } from '@/utils/format'
@@ -34,6 +34,17 @@ export function Navbar() {
 
   const isHome = location.pathname === '/'
 
+  /* --- close overlays on navigation --------------------------------- */
+  // Track the route during render so overlays can be reset as soon as the
+  // location changes, without a cascading state update inside an effect.
+  const locationKey = `${location.pathname}${location.hash}`
+  const [trackedLocationKey, setTrackedLocationKey] = useState(locationKey)
+  if (trackedLocationKey !== locationKey) {
+    setTrackedLocationKey(locationKey)
+    setMobileOpen(false)
+    setMegaOpen(false)
+  }
+
   /* --- scroll state ------------------------------------------------- */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -41,12 +52,6 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  /* --- close overlays on navigation --------------------------------- */
-  useEffect(() => {
-    setMobileOpen(false)
-    setMegaOpen(false)
-  }, [location.pathname, location.hash])
 
   /* --- body scroll lock --------------------------------------------- */
   useEffect(() => {

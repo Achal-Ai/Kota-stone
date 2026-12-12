@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { ImageFrame } from '@/components/common/ImageFrame'
 import { SectionHeader } from '@/components/ui'
 import { applicationTabs } from '@/data/mock/siteContent'

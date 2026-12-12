@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import en from '@/locales/en/translation.json'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 
 /**
  * Page-level SEO: sets document title, meta description and canonical URL,

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, Ruler, Layers, Video, Truck, Briefcase } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { SectionHeader } from '@/components/ui'
 import { ImageFrame } from '@/components/common/ImageFrame'

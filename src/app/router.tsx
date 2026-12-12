@@ -1,36 +1,20 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { WebsiteLayout, BareLayout } from '@/layouts/WebsiteLayout'
-import { LoadingState, ErrorState } from '@/components/ui'
+import { LoadingState } from '@/components/ui'
 import { NotFoundPage } from '@/components/common/NotFoundPage'
-
-/* Route-based code splitting — every page is its own chunk. */
-const HomePage = lazy(() => import('@/features/home/pages/HomePage'))
-const AboutPage = lazy(() => import('@/features/about/pages/AboutPage'))
-const ProductsPage = lazy(() => import('@/features/products/pages/ProductsPage'))
-const ProductDetailPage = lazy(
-  () => import('@/features/products/pages/ProductDetailPage'),
-)
-const ServicesPage = lazy(() => import('@/features/services/pages/ServicesPage'))
-const GalleryPage = lazy(() => import('@/features/gallery/pages/GalleryPage'))
-const ContactPage = lazy(() => import('@/features/contact/pages/ContactPage'))
-const AdminApp = lazy(() => import('@/features/admin/AdminApp'))
-
-function PageFallback() {
-  return (
-    <div className="pt-[7.5rem]">
-      <LoadingState />
-    </div>
-  )
-}
-
-function RouteError() {
-  return (
-    <div className="container-page section-y">
-      <ErrorState />
-    </div>
-  )
-}
+import {
+  HomePage,
+  AboutPage,
+  ProductsPage,
+  ProductDetailPage,
+  ServicesPage,
+  GalleryPage,
+  ContactPage,
+  AdminApp,
+  PageFallback,
+  RouteError,
+} from '@/app/route-elements'
 
 export const router = createBrowserRouter([
   {

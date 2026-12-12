@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { useGalleryStore } from '@/data/store'
 import { galleryCollections } from '@/data/mock/gallery'

@@ -1,6 +1,6 @@
 import type { ElementType, ReactNode } from 'react'
 import { cn } from '@/utils/format'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { useReveal } from '@/hooks/useReveal'
 
 /* --------------------------------------------------------------------------

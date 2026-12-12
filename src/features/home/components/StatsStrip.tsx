@@ -1,4 +1,4 @@
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { Reveal } from '@/components/ui'
 import { siteStats } from '@/data/mock/siteContent'
 

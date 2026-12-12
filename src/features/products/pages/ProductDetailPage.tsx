@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowUpRight, Check, MessageSquare, ShieldCheck, Truck, Layers } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { useProductsStore, useCategoriesStore, useFinishesStore } from '@/data/store'
 import { getRelatedProducts } from '@/data/mock/products'

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { ImageFrame } from '@/components/common/ImageFrame'
 import { Reveal, SectionHeader } from '@/components/ui'
 import { useCategoriesStore, useProductsStore } from '@/data/store'

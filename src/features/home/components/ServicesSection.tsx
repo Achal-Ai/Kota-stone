@@ -8,7 +8,7 @@ import {
   Video,
   type LucideIcon,
 } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { Reveal, SectionHeader } from '@/components/ui'
 import { services } from '@/data/mock/services'
 

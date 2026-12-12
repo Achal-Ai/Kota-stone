@@ -1,4 +1,4 @@
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { Reveal, SectionHeader } from '@/components/ui'
 import { qualityBenchmarks } from '@/data/mock/siteContent'
 

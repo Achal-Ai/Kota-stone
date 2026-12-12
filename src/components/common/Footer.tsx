@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   Truck,
 } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { categories } from '@/data/mock/categories'
 import { services } from '@/data/mock/services'
 import { CONTACT, whatsappHref } from '@/data/constants/contact'

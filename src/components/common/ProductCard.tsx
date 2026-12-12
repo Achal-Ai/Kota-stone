@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { ImageFrame } from '@/components/common/ImageFrame'
 import { Badge } from '@/components/ui'
 import type { Product } from '@/types'

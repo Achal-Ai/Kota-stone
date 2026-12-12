@@ -1,4 +1,4 @@
-import { useLanguage } from '@/app/providers/LanguageProvider'
+import { useLanguage } from '@/app/providers/language-context'
 import { ImageFrame } from '@/components/common/ImageFrame'
 import { Reveal, SectionHeader } from '@/components/ui'
 import { processSteps } from '@/data/mock/siteContent'
